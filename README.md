@@ -1,1 +1,1 @@
-# webpack-template
+RainCheck - weather app
