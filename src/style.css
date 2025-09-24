@@ -1,4 +1,515 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f5f5f5;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+  color: whitesmoke;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.current-forecast-section {
+  width: 35%;
+  background: linear-gradient(145deg, #2d2f33 0%, #3a3d42 100%);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid #404348;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.future-forecast-overview {
+  width: 65%;
+  background: linear-gradient(145deg, #2d2f33 0%, #3a3d42 100%);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid #404348;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep your existing search bar styles but with minor improvements */
+.searchBar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #c2d4d3;
+  border: 1px solid #a8c0bf;
+  border-radius: 25px;
+  padding: 12px 20px;
+  width: 100%;
+  /* Remove max-width: 350px to make it same width as other elements */
+  transition: all 0.3s ease;
+  margin-bottom: 10px;
+}
+
+.searchBar:hover {
+  border-color: #8a8a8a;
+  box-shadow: 0 4px 15px rgba(194, 212, 211, 0.2);
+  transform: translateY(-1px);
+}
+
+.searchBar:focus-within {
+  border-color: #e0e0e0;
+  box-shadow: 0 4px 20px rgba(194, 212, 211, 0.3);
+  transform: translateY(-1px);
+}
+
+.lucide-search-icon {
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+#searchLocation {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  width: 100%;
+  color: #2d2f33;
+  font-weight: 500;
+}
+
+#searchLocation::placeholder {
+  color: #5a6d6c;
+  opacity: 1;
+}
+
+#searchLocation:focus {
+  color: #2d2f33;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .container {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .current-forecast-section,
+  .future-forecast-overview {
+    width: 100%;
+  }
+
+  .current-forecast-section {
+    height: auto;
+  }
+
+  .future-forecast-overview {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+    gap: 15px;
+  }
+
+  .current-forecast-section,
+  .future-forecast-overview {
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .searchBar {
+    max-width: 100%;
+    padding: 10px 16px;
+  }
+}
+
+/* Current Weather card */
+.current-weather-card {
+  /* background: linear-gradient(135deg, #3a3d42 0%, #2d2f33 100%); */
+  border-radius: 20px;
+  padding: 40px 30px;
+  text-align: center;
+  /* box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2); */
+  /* border: 1px solid #404348; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  margin-top: 20px;
+  height: fit-content;
+}
+.current-weather-card hr {
+  width: 100%;
+  margin-top: 10px;
+  color: #a0a0a0;
+}
+
+.weather-icon {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.weather-image {
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.temperature {
+  font-size: 4rem;
+  font-weight: 300;
+  background: linear-gradient(135deg, #ffffff 0%, #c2d4d3 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  line-height: 1;
+}
+
+.location-date {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.location {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #c2d4d3;
+}
+
+.date {
+  font-size: 1rem;
+  color: #a0a0a0;
+  font-weight: 400;
+}
+
+/* Hover effects
+.current-weather-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+} */
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .current-weather-card {
+    padding: 30px 20px;
+    gap: 20px;
+  }
+
+  .weather-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .weather-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .temperature {
+    font-size: 3rem;
+  }
+
+  .location {
+    font-size: 1.3rem;
+  }
+}
+
+/* Weather Details */
+.current-weather-card {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.weather-icon {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weather-image {
+  width: 60px;
+  height: 60px;
+}
+
+.temperature {
+  font-size: 3rem;
+  font-weight: 300;
+  color: #c2d4d3;
+  line-height: 1;
+}
+
+.location-date {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.location {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #c2d4d3;
+}
+
+.date {
+  font-size: 0.9rem;
+  color: #a0a0a0;
+  font-weight: 400;
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: px;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.detail-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.detail-label {
+  color: #a0a0a0;
+  font-size: 0.95rem;
+}
+
+.detail-value {
+  color: #c2d4d3;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .temperature {
+    font-size: 2.5rem;
+  }
+
+  .location {
+    font-size: 1.1rem;
+  }
+
+  .detail-item {
+    gap: 8px;
+  }
+
+  .detail-label,
+  .detail-value {
+    font-size: 0.9rem;
+  }
+}
+
+/* Weather Stats(humidity and wind) */
+.weather-stats-card {
+  background: linear-gradient(135deg, #3a3d42 0%, #2d2f33 100%);
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 20px;
+  border: 1px solid #404348;
+  display: flex;
+  gap: 40px;
+  /* Add these lines to prevent overflow */
+  flex-wrap: wrap;
+  min-width: 0; /* This prevents flex items from overflowing */
+}
+
+.stat-item {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+  /* Add these lines to fix the shrinking issue */
+  min-width: 0; /* Crucial for text overflow */
+  flex-shrink: 1; /* Allow shrinking */
+}
+
+.stat-icon-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.stat-content-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0; /* Allow text to wrap/ellipsis */
+}
+
+.stat-value {
+  color: #c2d4d3;
+  font-size: 1.2rem;
+  font-weight: 600;
+  /* Prevent text overflow */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat-label {
+  color: #a0a0a0;
+  font-size: 0.95rem;
+  /* Prevent text overflow */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Improved responsive design */
+@media (max-width: 768px) {
+  .weather-stats-card {
+    flex-direction: row;
+    gap: 20px; /* Reduce gap on mobile */
+    padding: 20px;
+  }
+
+  .stat-item {
+    gap: 12px;
+    flex: 1 1 45%; /* Allow items to wrap and take ~45% width */
+    min-width: 140px; /* Set a minimum width */
+  }
+
+  .stat-value {
+    font-size: 1rem; /* Slightly smaller on mobile */
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .weather-stats-card {
+    flex-direction: column; /* Stack vertically on very small screens */
+    gap: 15px;
+  }
+
+  .stat-item {
+    flex: 1;
+    min-width: auto;
+  }
+}
+.weather-stats-card {
+  background: linear-gradient(135deg, #2a2d32 0%, #1d1f23 100%);
+  border-radius: 16px;
+  padding: 25px;
+  margin-top: 20px;
+  border: 1px solid #404348;
+  display: flex;
+  /* Add these lines to prevent overflow */
+  flex-wrap: wrap;
+  min-width: 0; /* This prevents flex items from overflowing */
+}
+
+.stat-item {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+  /* Add these lines to fix the shrinking issue */
+  min-width: 0; /* Crucial for text overflow */
+  flex-shrink: 1; /* Allow shrinking */
+}
+
+.stat-icon-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.stat-content-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0; /* Allow text to wrap/ellipsis */
+}
+
+.stat-value {
+  color: #c2d4d3;
+  font-size: 1.2rem;
+  font-weight: 600;
+  /* Prevent text overflow */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat-label {
+  color: #a0a0a0;
+  font-size: 0.95rem;
+  /* Prevent text overflow */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Improved responsive design */
+@media (max-width: 768px) {
+  .weather-stats-card {
+    flex-direction: row;
+    gap: 20px; /* Reduce gap on mobile */
+    padding: 20px;
+  }
+
+  .stat-item {
+    gap: 12px;
+    flex: 1 1 45%; /* Allow items to wrap and take ~45% width */
+    min-width: 140px; /* Set a minimum width */
+  }
+
+  .stat-value {
+    font-size: 1rem; /* Slightly smaller on mobile */
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .weather-stats-card {
+    flex-direction: column; /* Stack vertically on very small screens */
+    gap: 15px;
+  }
+
+  .stat-item {
+    flex: 1;
+    min-width: auto;
+  }
 }
