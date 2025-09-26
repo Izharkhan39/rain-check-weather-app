@@ -6,7 +6,7 @@
 
 body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+  background-color: black;
   color: whitesmoke;
   min-height: 100vh;
 }
@@ -14,11 +14,11 @@ body {
 .container {
   width: 100%;
   min-height: 100vh;
-  padding: 10px 20px;
+  padding: 20px 20px;
   display: flex;
-  justify-content: space-between;
-  align-items: stretch;
+  justify-content: space-evenly;
   gap: 20px;
+  background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
 }
 
 .current-forecast-section {
@@ -29,6 +29,7 @@ body {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   border: 1px solid #404348;
   display: flex;
+  justify-content: space-between;
   flex-direction: column;
   gap: 10px;
 }
@@ -54,9 +55,11 @@ body {
   border-radius: 25px;
   padding: 12px 20px;
   width: 100%;
-  /* Remove max-width: 350px to make it same width as other elements */
-  transition: all 0.3s ease;
-  margin-bottom: 10px;
+  /* transition: all 0.1s ease-out; */
+}
+.searchBar.open {
+  border-bottom-right-radius: 1px;
+  border-bottom-left-radius: 1px;
 }
 
 .searchBar:hover {
@@ -82,7 +85,7 @@ body {
   background: transparent;
   font-size: 16px;
   width: 100%;
-  color: #2d2f33;
+  color: #5a6d6c;
   font-weight: 500;
 }
 
@@ -92,7 +95,8 @@ body {
 }
 
 #searchLocation:focus {
-  color: #2d2f33;
+  color: #5a6d6c;
+  font-weight: 500;
 }
 
 /* Responsive design */
@@ -173,7 +177,7 @@ body {
   filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
 }
 
-.temperature {
+.currTemp {
   font-size: 4rem;
   font-weight: 300;
   background: linear-gradient(135deg, #ffffff 0%, #c2d4d3 100%);
@@ -190,13 +194,13 @@ body {
   gap: 8px;
 }
 
-.location {
+.currLocation {
   font-size: 1.5rem;
   font-weight: 600;
   color: #c2d4d3;
 }
 
-.date {
+.currDate {
   font-size: 1rem;
   color: #a0a0a0;
   font-weight: 400;
@@ -226,11 +230,11 @@ body {
     height: 60px;
   }
 
-  .temperature {
+  .currTemp {
     font-size: 3rem;
   }
 
-  .location {
+  .currLocation {
     font-size: 1.3rem;
   }
 }
@@ -257,7 +261,7 @@ body {
   height: 60px;
 }
 
-.temperature {
+.currTemp {
   font-size: 3rem;
   font-weight: 300;
   color: #c2d4d3;
@@ -270,13 +274,13 @@ body {
   gap: 5px;
 }
 
-.location {
+.currLocation {
   font-size: 1.3rem;
   font-weight: 600;
   color: #c2d4d3;
 }
 
-.date {
+.currDate {
   font-size: 0.9rem;
   color: #a0a0a0;
   font-weight: 400;
@@ -315,11 +319,11 @@ body {
 
 /* Responsive design */
 @media (max-width: 768px) {
-  .temperature {
+  .currTemp {
     font-size: 2.5rem;
   }
 
-  .location {
+  .currLocation {
     font-size: 1.1rem;
   }
 
