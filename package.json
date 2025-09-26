@@ -6,7 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "webpack serve --config ./webpack-config/webpack.dev.js",
-    "build": "webpack --config ./webpack-config/webpack.prod.js"
+    "build": "webpack --config ./webpack-config/webpack.prod.js",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "repository": {
     "type": "git",
@@ -18,7 +20,7 @@
   "bugs": {
     "url": "https://github.com/Izharkhan39/rain-check-weather-app"
   },
-  "homepage": "https://github.com/Izharkhan39/rain-check-weather-app#readme",
+  "homepage": "https://Izharkhan39.github.io/rain-check-weather-app",
   "devDependencies": {
     "clean-webpack-plugin": "^4.0.0",
     "css-loader": "^7.1.2",
